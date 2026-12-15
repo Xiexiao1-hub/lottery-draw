@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>抽签</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui;background:#f7f8fa;text-align:center;padding:40px}
+#result{font-size:48px;margin:30px 0;color:#222;font-weight:bold}
+button{padding:12px 30px;font-size:18px;cursor:pointer}
+textarea{width:320px;height:160px;padding:10px;font-size:16px}
+</style>
+</head>
+<body>
+  <h3>名单（一行一个）</h3>
+  <textarea id="list">张三
+李四
+王五</textarea>
+  <br><br>
+  <button onclick="draw()">开始抽签</button>
+  <div id="result"></div>
+
+<script>
+function draw(){
+  const text = document.getElementById('list').value.trim();
+  const names = text.split('\n').filter(n=>n.trim());
+  if(names.length===0){
+    document.getElementById('result').innerText="请填写名单！";
+    return;
+  }
+  let i = 0;
+  const timer = setInterval(()=>{
+    document.getElementById('result').innerText = names[Math.floor(Math.random()*names.length)];
+    i++;
+    if(i>25){
+      clearInterval(timer);
+    }
+  },60)
+}
+</script>
+</body>
+</html>
